@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA - AI-Powered Marketplace</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; }
+        
+        .header { background: #fff; padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; color: #d4af37; text-decoration: none; }
+        .nav { display: flex; gap: 25px; align-items: center; }
+        .nav a { text-decoration: none; color: #333; font-weight: 500; transition: 0.3s; }
+        .nav a:hover { color: #d4af37; }
+        .cart-btn { background: #d4af37; color: #fff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; }
+        .login-btn { background: transparent; color: #d4af37; border: 2px solid #d4af37; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; }
+        
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 100px 30px; text-align: center; }
+        .hero h1 { font-size: 56px; margin-bottom: 20px; }
+        .hero p { font-size: 22px; margin-bottom: 40px; opacity: 0.95; }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn { background: #fff; color: #667eea; padding: 18px 45px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 18px; transition: 0.3s; }
+        .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .hero-btn.secondary { background: transparent; color: #fff; border: 2px solid #fff; }
+        
+        .features { max-width: 1400px; margin: 80px auto; padding: 0 30px; }
+        .features h2 { font-size: 42px; text-align: center; margin-bottom: 60px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feature-card { background: #fff; padding: 40px; border-radius: 15px; text-align: center; transition: 0.3s; }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .feature-icon { font-size: 64px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 24px; margin-bottom: 15px; }
+        .feature-card p { color: #666; line-height: 1.6; }
+        
+        .ai-section { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: #fff; padding: 80px 30px; text-align: center; }
+        .ai-section h2 { font-size: 42px; margin-bottom: 20px; }
+        .ai-section p { font-size: 20px; margin-bottom: 40px; opacity: 0.95; }
+        .ai-btn { background: #fff; color: #f5576c; padding: 18px 45px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 18px; display: inline-block; }
+        
+        .stats { max-width: 1400px; margin: 80px auto; padding: 0 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .stat-card { background: #fff; padding: 40px; border-radius: 15px; text-align: center; }
+        .stat-number { font-size: 48px; font-weight: bold; color: #d4af37; margin-bottom: 10px; }
+        .stat-label { font-size: 18px; color: #666; }
+        
+        .footer { background: #333; color: #fff; padding: 60px 30px; text-align: center; margin-top: 80px; }
+        .footer-links { display: flex; gap: 30px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+        .footer-links a { color: #fff; text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            .nav { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">📚 AURELIA</a>
+            <nav class="nav">
+                <a href="/marketplace">Marketplace</a>
+                <a href="/ai-assistant">AI Assistant</a>
+                <a href="/pipeline">Pipeline</a>
+                <a href="/roadmap">Roadmap</a>
+                <a href="/whitepaper">Whitepaper</a>
+                <a href="/cart" class="cart-btn">🛒 Cart</a>
+                <a href="/dashboard" class="login-btn">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>AI-Powered Marketplace</h1>
+        <p>Buy, Sell & Grow with Intelligent Automation</p>
+        <div class="hero-btns">
+            <a href="/marketplace" class="hero-btn">Start Shopping →</a>
+            <a href="/dashboard" class="hero-btn secondary">Become a Seller</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose AURELIA?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered</h3>
+                <p>Intelligent recommendations, automated descriptions, and smart analytics to boost your sales.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Real Revenue</h3>
+                <p>Secure payments via Razorpay. Instant settlements. Track earnings in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Pipeline Management</h3>
+                <p>Visual pipeline tracking from ideation to delivery. Never miss a sale.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Demand-Supply Match</h3>
+                <p>AI analyzes market trends to match demand with supply automatically.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Trusted</h3>
+                <p>Bank-grade security. Verified sellers. Buyer protection guaranteed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Ready</h3>
+                <p>Shop and sell from anywhere. Fully responsive on all devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-section">
+        <h2>🤖 Meet Your AI Assistant</h2>
+        <p>Get personalized recommendations, product descriptions, and market insights powered by advanced AI.</p>
+        <a href="/ai-assistant" class="ai-btn">Chat with AI →</a>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Products Listed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₹5Cr+</div>
+                <div class="stat-label">Revenue Generated</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/roadmap">Roadmap</a>
+            <a href="/whitepaper">Whitepaper</a>
+            <a href="/marketplace">Marketplace</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+        <p>&copy; 2024 AURELIA AI Marketplace. All rights reserved.</p>
+    </footer>
+</body>
+</html>
