@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - AURELIA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; }
+        .header { background: #fff; padding: 15px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; color: #d4af37; text-decoration: none; }
+        .container { max-width: 1400px; margin: 40px auto; padding: 0 30px; }
+        
+        .filters { background: #fff; padding: 25px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .filter-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .filter-input { flex: 1; min-width: 200px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
+        .filter-btn { padding: 12px 30px; background: #d4af37; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .product-card { background: #fff; border-radius: 15px; overflow: hidden; transition: 0.3s; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .product-image { height: 220px; background: linear-gradient(135deg, #d4af37, #b8941f); display: flex; align-items: center; justify-content: center; font-size: 72px; position: relative; }
+        .product-badge { position: absolute; top: 15px; right: 15px; background: #10b981; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .product-info { padding: 20px; }
+        .product-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .product-seller { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .product-price { font-size: 28px; color: #d4af37; font-weight: bold; margin-bottom: 15px; }
+        .product-actions { display: flex; gap: 10px; }
+        .add-cart-btn { flex: 1; padding: 12px; background: #d4af37; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .view-btn { flex: 1; padding: 12px; background: #fff; color: #d4af37; border: 2px solid #d4af37; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        
+        .ai-recommendations { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 40px; border-radius: 15px; margin-bottom: 30px; }
+        .ai-recommendations h2 { margin-bottom: 20px; }
+        
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">📚 AURELIA</a>
+            <nav>
+                <a href="/cart" style="background: #d4af37; color: #fff; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold;">🛒 Cart</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="ai-recommendations">
+            <h2>🤖 AI Recommended for You</h2>
+            <p>Personalized picks based on your preferences and market trends</p>
+            <div id="aiRecommendations" style="margin-top: 20px;"></div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-row">
+                <input type="text" class="filter-input" id="searchInput" placeholder="🔍 Search products...">
+                <select class="filter-input" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="business">Business</option>
+                    <option value="self-help">Self-Help</option>
+                    <option value="technology">Technology</option>
+                    <option value="health">Health</option>
+                </select>
+                <select class="filter-input" id="sortFilter">
+                    <option value="popular">Most Popular</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+                <button class="filter-btn" onclick="applyFilters()">Apply Filters</button>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        
+        async function loadProducts() {
+            const res = await fetch('/api/products');
+            const data = await res.json();
+            allProducts = data.products;
+            displayProducts(allProducts);
+        }
+        
+        async function loadAIRecommendations() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+                
+                const res = await fetch('/api/ai/recommendations', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success && data.recommendations.length > 0) {
+                    const container = document.getElementById('aiRecommendations');
+                    container.innerHTML = data.recommendations.slice(0, 4).map(p => `
+                        <div style="display: inline-block; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin-right: 15px; cursor: pointer;" onclick="window.location='/product/${p._id}'">
+                            <div style="font-weight: bold;">${p.title}</div>
+                            <div style="font-size: 14px; opacity: 0.9;">₹${p.price}</div>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) {
+                console.error('AI recommendations error:', e);
+            }
+        }
+        
+        function displayProducts(products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image" onclick="window.location='/product/${p._id}'">
+                        📚
+                        ${p.aiGenerated ? '<div class="product-badge">AI Enhanced</div>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${p.title}</div>
+                        <div class="product-seller">by ${p.seller?.name || 'Unknown'}</div>
+                        <div class="product-price">₹${p.price}</div>
+                        <div class="product-actions">
+                            <button class="add-cart-btn" onclick="addToCart('${p._id}')">Add to Cart</button>
+                            <button class="view-btn" onclick="window.location='/product/${p._id}'">View</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const existing = cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ productId, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('✅ Added to cart!');
+        }
+        
+        function applyFilters() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            let filtered = allProducts;
+            
+            if (search) {
+                filtered = filtered.filter(p => 
+                    p.title.toLowerCase().includes(search) || 
+                    p.description.toLowerCase().includes(search)
+                );
+            }
+            
+            if (category) {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            if (sort === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            if (sort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+            if (sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+            if (sort === 'popular') filtered.sort((a, b) => b.sales - a.sales);
+            
+            displayProducts(filtered);
+        }
+        
+        loadProducts();
+        loadAIRecommendations();
+    </script>
+</body>
+</html>
