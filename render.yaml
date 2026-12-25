@@ -12,11 +12,9 @@ services:
         value: production
       - key: PORT
         value: 10000
-      - key: MONGODB_URI
-        sync: false # Render will ask you to paste this once (takes 10 seconds)
-      - key: RAZORPAY_KEY_ID
-        sync: false # Render will ask you to paste this once
-      - key: RAZORPAY_KEY_SECRET
-        sync: false # Render will ask you to paste this once
       - key: JWT_SECRET
-        generateValue: true # Render auto-generates this securely
+        generateValue: true
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
